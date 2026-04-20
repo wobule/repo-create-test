@@ -8,7 +8,7 @@ import type { Message } from '../types';
 
 export default function Chat() {
   const { user } = useAuthStore();
-  const { loadRooms, loadFriends, appendMessage, setOnline } = useChatStore();
+  const { loadRooms, loadFriends, appendMessage, setOnline, currentRoomId } = useChatStore();
 
   useEffect(() => {
     loadRooms();
@@ -34,8 +34,12 @@ export default function Chat() {
 
   return (
     <div className="h-full flex">
-      <Sidebar />
-      <ChatWindow />
+      <div className={`${currentRoomId ? 'hidden md:flex' : 'flex'} w-full md:w-80 shrink-0`}>
+        <Sidebar />
+      </div>
+      <div className={`${currentRoomId ? 'flex' : 'hidden md:flex'} flex-1`}>
+        <ChatWindow />
+      </div>
     </div>
   );
 }

@@ -30,7 +30,27 @@
 └── package.json     # monorepo scripts
 ```
 
-## 開始使用
+## 📱 在 iPhone 上 Demo (無需電腦)
+
+本專案已內建 `.devcontainer` 設定,可直接用 **GitHub Codespaces** 跑。
+
+1. 在 iPhone 用 Safari 打開本 repo 的 GitHub 頁面
+2. 點右上角 **Code** 按鈕 → 切到 **Codespaces** 分頁
+3. 點 **Create codespace on `claude/messaging-app-development-I32Fm`**
+4. 等 1–2 分鐘讓容器啟動 + `npm run install:all` 自動跑完
+5. 首次 attach 時 `npm run dev` 會自動執行
+6. 下方 **PORTS** 分頁會出現 `5173 LineChat Web`,點「地球」圖示或網址就會開啟 App
+7. iPhone 上註冊一個帳號,再開一個無痕視窗註冊第二個 → 加好友 → 開聊!
+
+> 💡 Codespaces 免費額度每月 60 小時,用完會自動停機;不用時記得到 GitHub 把 codespace 停掉。
+
+> 💡 想讓另一支手機也能連上,把 `5173` 這個 port 的 visibility 改成 **Public** (PORTS 分頁 → 右鍵 → Port Visibility → Public),把網址傳給對方即可跨裝置聊天。
+
+UI 已針對手機優化:選擇好友後只顯示聊天視窗,點左上角 `‹` 回到列表。
+
+---
+
+## 🖥️ 在電腦上本地開發
 
 ### 1. 安裝依賴
 

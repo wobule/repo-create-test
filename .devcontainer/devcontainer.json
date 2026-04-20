@@ -1,0 +1,29 @@
+{
+  "name": "LineChat Dev",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "postCreateCommand": "npm run install:all",
+  "postAttachCommand": {
+    "start-dev": "npm run dev"
+  },
+  "forwardPorts": [5173, 4000],
+  "portsAttributes": {
+    "5173": {
+      "label": "LineChat Web",
+      "onAutoForward": "openPreview",
+      "visibility": "private"
+    },
+    "4000": {
+      "label": "API Server",
+      "onAutoForward": "silent",
+      "visibility": "private"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss"
+      ]
+    }
+  }
+}

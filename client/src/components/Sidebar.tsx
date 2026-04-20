@@ -31,7 +31,7 @@ export default function Sidebar() {
   const sortedRooms = useMemo(() => rooms, [rooms]);
 
   return (
-    <aside className="w-80 bg-white border-r flex flex-col h-full">
+    <aside className="w-full bg-white border-r flex flex-col h-full">
       {/* Header */}
       <div className="p-4 border-b flex items-center gap-3">
         <Avatar name={user?.displayName ?? '?'} url={user?.avatarUrl} size={44} />

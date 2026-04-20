@@ -9,7 +9,8 @@ import type { User } from '../types';
 
 export default function ChatWindow() {
   const { user } = useAuthStore();
-  const { rooms, currentRoomId, messagesByRoom, onlineUserIds, loadMessages } = useChatStore();
+  const { rooms, currentRoomId, messagesByRoom, onlineUserIds, loadMessages, setCurrentRoom } =
+    useChatStore();
   const room = rooms.find((r) => r.id === currentRoomId) ?? null;
   const messages = currentRoomId ? messagesByRoom[currentRoomId] ?? [] : [];
   const [members, setMembers] = useState<User[]>([]);
@@ -44,6 +45,13 @@ export default function ChatWindow() {
     <section className="flex-1 flex flex-col h-full bg-line-wall">
       {/* Header */}
       <div className="bg-white border-b px-4 py-3 flex items-center gap-3">
+        <button
+          onClick={() => setCurrentRoom(null)}
+          className="md:hidden text-slate-500 text-2xl leading-none px-1"
+          aria-label="Back"
+        >
+          ‹
+        </button>
         <Avatar
           name={room.displayName ?? '?'}
           url={room.avatarUrl}
